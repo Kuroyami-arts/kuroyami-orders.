@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Заказы — Kuroyami</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: var(--tg-theme-bg-color, #18181b);
+      color: var(--tg-theme-text-color, #ffffff);
+    }
+    .card {
+      max-width: 420px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    label {
+      font-size: 14px;
+      opacity: 0.85;
+    }
+    input, select, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #3f3f46;
+      background: #27272a;
+      color: #ffffff;
+      font-size: 15px;
+    }
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+    button {
+      margin-top: 8px;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: var(--tg-theme-button-color, #2481cc);
+      color: var(--tg-theme-button-text-color, #ffffff);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Оформление заказа</h2>
+
+    <div>
+      <label for="name">Как к вам обращаться?</label>
+      <input id="name" type="text" placeholder="Например, Артём" />
+    </div>
+
+    <div>
+      <label for="service">Что нужно сделать?</label>
+      <select id="service">
+        <option value="Прайс / Услуга 1">Прайс / Услуга 1</option>
+        <option value="Прайс / Услуга 2">Прайс / Услуга 2</option>
+        <option value="Индивидуальный заказ">Индивидуальный заказ</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="comment">Детали заказа</label>
+      <textarea id="comment" placeholder="Напишите пожелания, сроки или детали..."></textarea>
+    </div>
+
+    <button onclick="sendOrder()">Отправить заказ</button>
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    function sendOrder() {
+      const name = document.getElementById("name").value.trim();
+      const service = document.getElementById("service").value;
+      const comment = document.getElementById("comment").value.trim();
